@@ -22,7 +22,7 @@ window.onscroll = () => {
         if (top >= offset && top < offset + height) {
             navLinks.forEach(link => {
                 link.classList.remove('active');
-                let targetLink = document.querySelector('header nav a[href*=' + id + ']');
+                let targetLink = document.querySelector('header nav a[href*="#' + CSS.escape(id) + '"]');
                 if (targetLink) {
                     targetLink.classList.add('active');
                 }
