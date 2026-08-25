@@ -16,6 +16,10 @@
         --second-bg-color: #004225;
         --text-color: #ffffff;
         --main-color: #FF33CC;
+        --glow-sm: 0 0 10px var(--main-color);
+        --glow: 0 0 25px var(--main-color);
+        --glow-lg: 0 0 50px var(--main-color);
+        --glow-xl: 0 0 100px var(--main-color);
     }
 
     /* HTML base styles */
@@ -59,7 +63,8 @@
     }
 
     .logo span {
-        text-shadow: 0 0 25px var(--main-color);
+        color: var(--main-color);
+        text-shadow: var(--glow);
     }
 
     /* Navbar styles */
@@ -148,10 +153,6 @@
         color: var(--main-color);
     }
 
-    .logo span {
-        color: var(--main-color);
-    }
-
     .home-content h3 {
         margin-bottom: 2rem;
         margin-top: 1rem;
@@ -170,7 +171,7 @@
         position: relative;
         right: 10%;
         width: 32vw;
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
         cursor: pointer;
         transition: 0.4s ease-in-out;
     }
@@ -183,9 +184,9 @@
     }
 
     .home-img:hover {
-        box-shadow: 0 0 25px var(--main-color),
-                    0 0 50px var(--main-color),
-                    0 0 100px var(--main-color);
+        box-shadow: var(--glow),
+                    var(--glow-lg),
+                    var(--glow-xl);
     }
 
     .home-content p {
@@ -213,7 +214,7 @@
     .social-icons a:hover {
         color: var(--text-color);
         transform: scale(1.3) translateY(-5px);
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
         background-color: var(--main-color);
     }
 
@@ -221,7 +222,7 @@
         display: inline-block;
         padding: 1rem 2.8rem;
         background: var(--main-color);
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
         border-radius: 4rem;
         font-size: 1.6rem;
         color: black;
@@ -234,7 +235,7 @@
 
     .btn:hover {
         transform: scale(1.05);
-        box-shadow: 0 0 50px var(--main-color);
+        box-shadow: var(--glow-lg);
     }
 
     .btn-group {
@@ -251,7 +252,7 @@
     }
 
     .btn-group a:nth-of-type(2):hover {
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
         background-color: var(--main-color);
         color: black;
     }
@@ -390,7 +391,7 @@
         height: 30px;  
         width: 30px;  
         background-color: var(--main-color);
-        box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color);
+        box-shadow: var(--glow), var(--glow-lg);
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
@@ -417,7 +418,7 @@
         border: 3px solid var(--main-color);
         padding: 5rem;  
         border-radius: 2rem;
-        box-shadow: 0 0 10px var(--main-color);
+        box-shadow: var(--glow-sm);
         cursor: pointer;
         transition: 0.3s ease-in-out;
         max-width: 100%; 
@@ -426,7 +427,7 @@
 
     .timeline-content:hover {
         transform: scale(1.05);
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
     }
 
     .timeline-content h3 {
@@ -457,9 +458,11 @@
         margin-bottom: 5rem;
         color: white;
     }
-    .services-container{
+    .services-container, .wrapper{
         display: grid;
         grid-template-columns: repeat(2,1fr);
+    }
+    .services-container{
         align-items: center;
         gap: 2.5rem;
     }
@@ -501,11 +504,13 @@
     .self{
         background: var(--second-bg-color);
     }
-    .self-box{
-        background-size: cover;
+    .self-box, .contact form{
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+    .self-box{
+        background-size: cover;
         flex-direction: column;
     }
     .self .heading{
@@ -515,11 +520,9 @@
         width: 15rem;
         border-radius: 50%;
         border: 3px solid var(--main-color);
-        box-shadow: 0 0 25px var(--main-color);
+        box-shadow: var(--glow);
     }
     .wrapper{
-        display: grid;
-        grid-template-columns: repeat(2,1fr);
         gap: 2rem;
     }
     .self-item{
@@ -543,7 +546,7 @@
     .self-item:hover{
         border: 3px solid var(--main-color);
         transform: translateY(-10px)scale(1.03);
-        box-shadow: 0 0 50px var(--main-color);
+        box-shadow: var(--glow-lg);
     }
     .self-item h2{
         font-size: 2.8rem;
@@ -559,9 +562,6 @@
         color: white;
     }
     .contact form{
-        display: flex;
-        align-items: center;
-        justify-content: center;
         gap: 3rem;
         margin: 5rem auto;
         text-align: center;
