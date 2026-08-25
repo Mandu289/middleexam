@@ -176,21 +176,22 @@
     <section class="contact" id="contact">
         <h2 class="heading">Contact <span>Me</span></h2>
 
-        <form action="">
+        <form id="contact-form" novalidate>
             <div class="input-group">
                 <div class="input-box">
-                    <input type="text" placeholder="Full Name">
-                    <input type="email" placeholder="Email">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
                 </div>
                 <div class="input-box">
-                    <input type="number" placeholder="Phone Number">
-                    <input type="text" placeholder="Subject">
+                    <input type="number" name="phone" placeholder="Phone Number">
+                    <input type="text" name="subject" placeholder="Subject">
                 </div>
             </div>
 
             <div class="input-group-2">
-                <textarea name="" id="" cols="30"
-                rows="10" placeholder="Your Message"></textarea>
+                <textarea name="message" id="contact-message" cols="30"
+                rows="10" placeholder="Your Message" required></textarea>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                 <input type="submit" value="Send Message" class="btn">
             </div>
         </form>
@@ -198,5 +199,6 @@
 
 
     <script src="main.js"></script>
+    <script src="contact.js"></script>
 </body>
 </html>
