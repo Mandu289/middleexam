@@ -1,13 +1,13 @@
 // Lấy các phần tử cần dùng
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
+const menuIcon = qs('#menu-icon');
+const navbar = qs('.navbar');
+const sections = qsa('section');
+const navLinks = qsa('header nav a');
+const setMenuOpen = open => setClass([menuIcon, navbar], 'active', open);
 
 // Bật/tắt menu khi click icon menu
 menuIcon.onclick = () => {
-    menuIcon.classList.toggle('active');
-    navbar.classList.toggle('active');
+    setMenuOpen(!navbar.classList.contains('active'));
 };
 
 // Xử lý active menu khi scroll
@@ -20,25 +20,21 @@ window.onscroll = () => {
         let id = sec.getAttribute('id');
 
         if (top >= offset && top < offset + height) {
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                let targetLink = document.querySelector('header nav a[href*=' + id + ']');
-                if (targetLink) {
-                    targetLink.classList.add('active');
-                }
-            });
+            setClass(navLinks, 'active', false);
+            const targetLink = qs('header nav a[href*=' + id + ']');
+            if (targetLink) {
+                setClass(targetLink, 'active', true);
+            }
         }
     });
 
     // Khi scroll thì ẩn menu mobile đi
-    menuIcon.classList.remove('active');
-    navbar.classList.remove('active');
+    setMenuOpen(false);
 };
 
 // Tự động đóng menu khi click vào một link (trên mobile)
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
-        menuIcon.classList.remove('active');
-        navbar.classList.remove('active');
+        setMenuOpen(false);
     });
 });

@@ -12,10 +12,14 @@ let snake = [];
 snake[0] = { x: 10 * scale, y: 10 * scale };
 
 let direction;
-let food = {
-    x: Math.floor(Math.random() * columns) * scale,
-    y: Math.floor(Math.random() * rows) * scale
-};
+function randomFoodPosition() {
+    return {
+        x: Math.floor(Math.random() * columns) * scale,
+        y: Math.floor(Math.random() * rows) * scale
+    };
+}
+
+let food = randomFoodPosition();
 
 let score = 0;
 let gameInterval;
@@ -54,10 +58,7 @@ function draw() {
     };
 
     if (snakeX === food.x && snakeY === food.y) {
-        food = {
-            x: Math.floor(Math.random() * columns) * scale,
-            y: Math.floor(Math.random() * rows) * scale
-        };
+        food = randomFoodPosition();
         score++;
         document.getElementById('score').innerText = `Score: ${score}`;
     } else {
