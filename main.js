@@ -42,3 +42,7 @@ navLinks.forEach(link => {
         navbar.classList.remove('active');
     });
 });
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { menuIcon, navbar, sections, navLinks };
+}

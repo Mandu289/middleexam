@@ -87,3 +87,21 @@ function changeDirection(event) {
     if (event.keyCode === 39 && direction !== 'LEFT') direction = 'RIGHT';
     if (event.keyCode === 40 && direction !== 'UP') direction = 'DOWN';
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        draw,
+        collision,
+        changeDirection,
+        scale,
+        rows,
+        columns,
+        getSnake: () => snake,
+        setSnake: value => { snake = value; },
+        getFood: () => food,
+        setFood: value => { food = value; },
+        getDirection: () => direction,
+        setDirection: value => { direction = value; },
+        getScore: () => score
+    };
+}
